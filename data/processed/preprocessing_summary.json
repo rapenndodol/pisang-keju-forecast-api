@@ -1,0 +1,67 @@
+{
+  "generated_at": "2026-11-29T07:35:52.779981+00:00",
+  "inputs": {
+    "transactions": "C:\\Kuliah\\DICODING\\CAPSTONE PROJECT\\data\\transaksi_bersih.csv",
+    "quality": "C:\\Kuliah\\DICODING\\CAPSTONE PROJECT\\data\\kualitas_harian.csv"
+  },
+  "cleaning": {
+    "rows_input": 17140,
+    "rows_after_status_filter": 17140,
+    "excluded_non_selesai": 0,
+    "duplicates_removed": 0,
+    "topping_filled": 11123,
+    "jam_missing_input": 433,
+    "jam_missing_retained": 433,
+    "invalid_daily_rows": 0,
+    "rows_used_for_daily": 17140
+  },
+  "calendar": {
+    "quality_missing_dates_filled_as_missing": 0,
+    "status_counts": {
+      "lengkap": 351,
+      "tutup": 7,
+      "sebagian": 4,
+      "hilang": 3
+    },
+    "closed_with_rows": 0,
+    "missing_with_rows": 0,
+    "complete_without_rows": 0,
+    "rain_unobserved_complete": 0
+  },
+  "dataset": {
+    "rows_before_drop": 365,
+    "rows_after_drop": 307,
+    "rows_dropped": 58,
+    "target_missing_rows": 7,
+    "feature_missing_rows": 52,
+    "date_min": "2025-11-08",
+    "date_max": "2026-10-31"
+  },
+  "features": [
+    "day_of_week",
+    "is_weekend",
+    "day_of_month",
+    "month",
+    "libur_kuliah",
+    "is_closed",
+    "hari_hujan",
+    "lag_1",
+    "lag_2",
+    "lag_3",
+    "lag_7",
+    "rolling_mean_7"
+  ],
+  "target": "total_penjualan",
+  "outputs": {
+    "clean_transactions": "C:\\Kuliah\\DICODING\\CAPSTONE PROJECT\\data\\processed\\transaksi_bersih_clean.csv",
+    "daily_sales": "C:\\Kuliah\\DICODING\\CAPSTONE PROJECT\\data\\processed\\daily_sales.csv",
+    "dataset_model": "C:\\Kuliah\\DICODING\\CAPSTONE PROJECT\\data\\processed\\dataset_model.csv"
+  },
+  "notes": [
+    "Topping kosong diisi 'tanpa topping' karena bukan data hilang.",
+    "Baris dengan jam kosong tetap dipakai untuk agregasi harian.",
+    "Hari tutup dipertahankan sebagai penjualan 0.",
+    "Hari hilang dan sebagian diberi target NaN dan tidak masuk training.",
+    "Lag dan rolling mean hanya memakai nilai masa lalu (shift)."
+  ]
+}

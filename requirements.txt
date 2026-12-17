@@ -1,0 +1,11 @@
+pandas>=2.0
+numpy>=1.24
+scikit-learn>=1.3
+joblib>=1.3
+fastapi>=0.115
+uvicorn[standard]>=0.30
+pydantic>=2.7
+
+# Pengujian
+pytest>=8.0
+httpx>=0.27

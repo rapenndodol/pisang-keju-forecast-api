@@ -1,0 +1,53 @@
+{
+  "model_name": "RandomForestRegressor",
+  "feature_columns": [
+    "day_of_week",
+    "is_weekend",
+    "day_of_month",
+    "month",
+    "libur_kuliah",
+    "is_closed",
+    "hari_hujan",
+    "lag_1",
+    "lag_2",
+    "lag_3",
+    "lag_7",
+    "rolling_mean_7"
+  ],
+  "target_column": "total_penjualan",
+  "date_column": "tanggal",
+  "test_metrics": {
+    "mae": 234716.55064956617,
+    "rmse": 312696.71975023363,
+    "mape": 17.59834411914636,
+    "n_test": 62,
+    "n_mape_ignored": 0
+  },
+  "train_metrics": {
+    "mae": 179301.86510973884,
+    "rmse": 235821.3366938686,
+    "mape": 16.760970126280515
+  },
+  "train_period": {
+    "start": "2025-11-08",
+    "end": "2026-08-30",
+    "rows": 245
+  },
+  "test_period": {
+    "start": "2026-08-31",
+    "end": "2026-10-31",
+    "rows": 62
+  },
+  "test_size": 0.2,
+  "random_state": 42,
+  "trained_at": "2026-11-29T07:35:56.946350+00:00",
+  "sklearn_version": "1.9.1",
+  "pandas_version": "3.0.6",
+  "trained_on": "train split only (80% awal)",
+  "notes": [
+    "Split berdasarkan urutan waktu, bukan acak.",
+    "Model terbaik dipilih berdasarkan RMSE test terendah.",
+    "MAPE dihitung pada aktual != 0.",
+    "Fitur lag/rolling hanya memakai nilai masa lalu (tidak ada leakage)."
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "feature_columns": [
+    "day_of_week",
+    "is_weekend",
+    "day_of_month",
+    "month",
+    "libur_kuliah",
+    "is_closed",
+    "hari_hujan",
+    "lag_1",
+    "lag_2",
+    "lag_3",
+    "lag_7",
+    "rolling_mean_7"
+  ],
+  "target_column": "total_penjualan",
+  "date_column": "tanggal"
+}
